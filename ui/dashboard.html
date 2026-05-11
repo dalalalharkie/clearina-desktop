@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clearina Pro - Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<!-- TITLEBAR -->
+<div class="titlebar">
+  <div class="titlebar-drag"></div>
+  <div class="titlebar-controls">
+    <button class="tb-btn" id="tb-minimize">&#8211;</button>
+    <button class="tb-btn" id="tb-maximize">&#9633;</button>
+    <button class="tb-btn tb-close" id="tb-close">&#10005;</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">C</div>
+      <div>
+        <div class="logo-name">Clearina Pro</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a class="nav-item" data-page="health">
+        <span class="nav-icon">💙</span> Health Check
+      </a>
+      <a class="nav-item" data-page="cleaning">
+        <span class="nav-icon">🧹</span> Custom Cleaning
+      </a>
+      <a class="nav-item" data-page="drivers">
+        <span class="nav-icon">⚙️</span> Drivers
+      </a>
+      <a class="nav-item" data-page="account">
+        <span class="nav-icon">👤</span> Account
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙️</span> Settings
+      </a>
+      <button class="pro-btn" id="logout-btn">🚪 Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboard-page" class="page">
+      
+      <!-- HEADER -->
+      <div class="dashboard-header">
+        <div>
+          <div class="page-title">System Dashboard</div>
+          <div class="page-subtitle">Keep your PC clean and fast</div>
+        </div>
+        <div id="user-info" class="user-info">
+          <span id="user-name">User</span>
+          <span id="license-badge" class="license-badge">Free</span>
+        </div>
+      </div>
+
+      <!-- HEALTH SCORE CARD (TOP) -->
+      <div class="health-score-card">
+        <div class="score-circle">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="55" class="score-bg"></circle>
+            <circle id="score-ring" cx="60" cy="60" r="55" class="score-ring"></circle>
+          </svg>
+          <div class="score-value">
+            <span id="health-percent">--</span>
+            <span class="score-label">Health Score</span>
+          </div>
+        </div>
+        <div class="score-details">
+          <div class="detail-item">
+            <span class="detail-label">System Status</span>
+            <span id="system-status" class="detail-value">Analyzing...</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Last Scan</span>
+            <span id="last-scan" class="detail-value">Never</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTION BUTTONS -->
+      <div class="quick-actions">
+        <button id="quick-clean-btn" class="btn-quick-clean">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-text">
+            <span class="btn-title">Quick Clean</span>
+            <span class="btn-desc">One-click optimization</span>
+          </span>
+          <span class="btn-arrow">→</span>
+        </button>
+
+        <button id="start-scan-btn" class="btn-action">
+          <span class="btn-icon">🔍</span>
+          <span class="btn-text">
+            <span class="btn-title">Detailed Scan</span>
+            <span class="btn-desc">Full system analysis</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- STATS GRID -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💾</div>
+          <div class="stat-info">
+            <div class="stat-label">Disk Space</div>
+            <div class="stat-value">
+              <span id="disk-free">--</span> GB Free
+            </div>
+            <div class="stat-bar">
+              <div id="disk-usage-bar" class="stat-progress"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧹</div>
+          <div class="stat-info">
+            <div class="stat-label">Junk Found</div>
+            <div class="stat-value" id="junk-count">0 MB</div>
+            <div class="stat-bar">
+              <div style="width: 0%; background: #ef4444;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-info">
+            <div class="stat-label">CPU Usage</div>
+            <div class="stat-value" id="cpu-usage">--</div>
+            <div class="stat-bar">
+              <div id="cpu-bar" style="width: 0%; background: #3b82f6;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🎮</div>
+          <div class="stat-info">
+            <div class="stat-label">RAM Usage</div>
+            <div class="stat-value" id="ram-usage">--</div>
+            <div class="stat-bar">
+              <div id="ram-bar" style="width: 0%; background: #10b981;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLEANING HISTORY -->
+      <div class="section">
+        <div class="section-header">
+          <h3>Cleaning History</h3>
+          <button class="btn-link">View All →</button>
+        </div>
+        <div id="cleaning-history" class="history-list">
+          <div class="history-empty">No cleaning history yet</div>
+        </div>
+      </div>
+
+      <!-- PROGRESS BAR (Hidden by default) -->
+      <div id="progress-section" class="progress-section" style="display: none;">
+        <div class="progress-header">
+          <h3 id="progress-title">Scanning...</h3>
+          <button id="cancel-btn" class="btn-secondary">Cancel</button>
+        </div>
+        <div class="progress-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-info" class="progress-info">Initializing scan...</div>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+<script>
+  // Window controls
+  document.getElementById("tb-minimize").addEventListener("click", () => {
+    window.windowControls.minimize();
+  });
+  document.getElementById("tb-maximize").addEventListener("click", () => {
+    window.windowControls.maximize();
+  });
+  document.getElementById("tb-close").addEventListener("click", () => {
+    window.windowControls.close();
+  });
+</script>
+
+</body>
+</html>

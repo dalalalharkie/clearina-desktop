@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clearina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ <!-- ── CUSTOM TITLEBAR (CLEAN) ── -->
+<div class="titlebar">
+
+  <!-- Empty space for dragging ✅ -->
+  <div class="titlebar-drag"></div>
+
+  <!-- Window Controls Only ✅ -->
+  <div class="titlebar-controls">
+    <button class="tb-btn" id="tb-minimize">&#8211;</button>
+    <button class="tb-btn" id="tb-maximize">&#9633;</button>
+    <button class="tb-btn tb-close" id="tb-close">&#10005;</button>
+  </div>
+
+</div>
+
+<!-- MAIN APP CONTAINER -->
+<div id="app">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-icon">C</div>
+        <div>
+          <div class="logo-name">Clearina</div>
+          <div class="logo-tagline">Clean. Faster. Smarter.</div>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav class="nav">
+        <a class="nav-item active" data-page="health">
+          <span class="nav-icon">💙</span> Health Check
+        </a>
+        <a class="nav-item" data-page="cleaning">
+          <span class="nav-icon">🧹</span> Custom Cleaning & Performance
+        </a>
+        <a class="nav-item" data-page="drivers">
+          <span class="nav-icon">⚙️</span> Driver Update Manager
+        </a>
+        <a class="nav-item" data-page="software">
+          <span class="nav-icon">🔄</span> Software Update Manager
+        </a>
+        <a class="nav-item" data-page="cloud">
+          <span class="nav-icon">☁️</span> Cloud Storage Cleaner
+        </a>
+        <a class="nav-item" data-page="uninstaller">
+          <span class="nav-icon">🗑️</span> Application Uninstaller
+        </a>
+        <a class="nav-item" data-page="duplicates">
+          <span class="nav-icon">📋</span> Duplicate File Finder
+        </a>
+        <a class="nav-item" data-page="startup">
+          <span class="nav-icon">🚀</span> Startup Program Manager
+        </a>
+      </nav>
+
+      <!-- Bottom links -->
+      <div class="sidebar-bottom">
+        <a class="nav-item" data-page="settings">
+          <span class="nav-icon">🔧</span> Settings
+        </a>
+        <a class="nav-item" data-page="about">
+          <span class="nav-icon">ℹ️</span> About Clearina
+        </a>
+        <button class="pro-btn">👑 Proplan</button>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main" id="main-content">
+
+  <!-- Scan Status -->
+  <div id="scan-live" style="
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 10px;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  ">
+    Waiting to start scan...
+  </div>
+
+</main>
+
+  </div>
+
+  <!-- ── PROPLAN MODAL ── -->
+  <div class="modal-overlay" id="pro-modal">
+    <div class="modal">
+
+      <button class="modal-close" id="modal-close">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-icon">👑</div>
+        <div class="modal-title">Upgrade to Proplan</div>
+        <div class="modal-subtitle">Unlock all features and keep your PC in perfect health</div>
+      </div>
+
+      <div class="modal-features">
+        <div class="modal-feature">✅ All 8 health categories</div>
+        <div class="modal-feature">✅ Driver & Software updates</div>
+        <div class="modal-feature">✅ Registry & Startup cleaner</div>
+        <div class="modal-feature">✅ Cloud storage optimizer</div>
+        <div class="modal-feature">✅ Priority scan engine</div>
+        <div class="modal-feature">✅ remove junk & temporary files</div>
+      </div>
+
+      <div class="modal-plans">
+        <div class="plan-card" id="plan-1pc" data-seats="1" data-price="30">
+          <div class="plan-name">1 PC</div>
+          <div class="plan-price">$30<span>/year</span></div>
+          <div class="plan-desc">Perfect for personal use</div>
+        </div>
+        <div class="plan-card recommended" id="plan-3pc" data-seats="3" data-price="65">
+          <div class="plan-badge">Best Value</div>
+          <div class="plan-name">3 PCs</div>
+          <div class="plan-price">$65<span>/year</span></div>
+          <div class="plan-desc">Great for the whole family</div>
+        </div>
+      </div>
+
+      <div class="modal-renewal">
+        <label class="renewal-toggle">
+          <input type="checkbox" id="auto-renew-toggle" />
+          <span class="toggle-slider"></span>
+          <span class="renewal-label">Enable auto-renewal</span>
+        </label>
+        <div class="renewal-note" id="renewal-note">
+          You will be billed manually each year. Cancel anytime.
+        </div>
+      </div>
+
+      <button class="btn-upgrade" id="btn-upgrade" disabled>
+        Select a plan to continue
+      </button>
+
+      <div class="modal-trial" id="modal-trial-note"></div>
+
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+  
+  <!-- ✅ WINDOW CONTROLS -->
+  <script>
+    document.getElementById("tb-minimize").addEventListener("click", () => {
+      window.windowControls.minimize();
+    });
+
+    document.getElementById("tb-maximize").addEventListener("click", () => {
+      window.windowControls.maximize();
+    });
+
+    document.getElementById("tb-close").addEventListener("click", () => {
+      window.windowControls.close();
+    });
+  </script>
+</body>
+</html>
