@@ -1,6 +1,2 @@
-node_modules/
-dist/
-out/
-build/
-*.log
-.DS_Store
+node_modules
+.env
